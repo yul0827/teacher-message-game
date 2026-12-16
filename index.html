@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e8">
+<title>선생님께 드릴 말씀</title>
+<style>
+:root{--paper:#fffdf8;--ink:#463d35;--muted:#8c8176;--line:#e9dfd2;--accent:#9a7658;--bg:#f4eee5;--red:#b85c50;--green:#557b60}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}.top{text-align:center;padding:18px 10px 22px}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent)}h1{font-family:Georgia,serif;font-size:clamp(28px,7vw,42px);font-weight:500;margin:10px 0 8px}.sub{color:var(--muted);font-size:14px;line-height:1.6}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #59452a12;padding:22px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:16px;background:#fff;color:var(--ink)}
+button{border:0;border-radius:11px;padding:13px 16px;font-size:15px;font-weight:650;cursor:pointer;background:var(--accent);color:white}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#eee6dc;color:var(--ink)}.danger{background:#f6e5e1;color:#8c3f36}.full{width:100%;margin-top:14px}.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+.hidden{display:none!important}.section-title{font-size:14px;color:var(--muted);margin:0 0 12px}.letter{background:linear-gradient(transparent 31px,var(--line) 32px);background-size:100% 32px;line-height:32px;min-height:110px;padding:0 8px;font-family:Georgia,"Apple SD Gothic Neo",serif;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}.entries{display:flex;flex-direction:column;gap:10px}.entry{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}.num{font-size:11px;color:var(--accent);min-width:25px;padding-top:3px}.entry-main{flex:1}.entry-name{font-size:11px;color:var(--muted);margin-bottom:4px}.entry-word{font-size:18px;line-height:1.5;overflow-wrap:anywhere}.entry-time{font-size:10px;color:#aaa}.input-row{display:flex;gap:8px}.input-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:17px}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:9px 0 0}.pill{display:inline-block;border-radius:999px;background:#f1e8dc;color:#7d6249;padding:6px 10px;font-size:12px}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.end{border:1px solid #ead8d1;background:#fff7f4;border-radius:14px;padding:16px;color:#7d4940;line-height:1.6}.foot{text-align:center;color:#a79b8f;font-size:11px;margin-top:22px}
+@media(max-width:520px){.wrap{padding:12px 12px 40px}.paper{padding:17px}.grid{grid-template-columns:1fr}.input-row{flex-direction:column}.input-row button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">A LITTLE MESSAGE, TOGETHER</div>
+  <h1>선생님께 드릴 말씀</h1>
+  <div class="sub">한 어절씩 마음을 모아 문장을 완성해 보세요.</div>
+</header>
+
+<section id="join" class="paper">
+  <p class="section-title">함께할 공간에 입장하기</p>
+  <div class="grid">
+    <div class="field"><label for="room">모임 코드</label><input id="room" maxlength="24" placeholder="예: CLASS2026" autocomplete="off"></div>
+    <div class="field"><label for="name">이름 또는 번호</label><input id="name" maxlength="20" placeholder="예: 1번" autocomplete="nickname"></div>
+  </div>
+  <button id="joinBtn" class="full">입장하기</button>
+  <div id="joinStatus" class="status">같은 모임 코드를 입력한 사람끼리 글을 공유합니다.</div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="paper">
+    <div class="bar"><span class="pill" id="roomLabel"></span><span class="pill" id="countLabel">0 / 28명</span></div>
+    <p class="section-title">지금까지 이어진 글</p>
+    <div id="letter" class="letter">아직 첫 어절을 기다리고 있어요.</div>
+    <div id="endNotice" class="end hidden" style="margin-top:16px"></div>
+  </div>
+  <div class="paper">
+    <div class="bar"><p class="section-title" style="margin:0">참여 기록</p><span class="section-title" id="liveState">실시간 연결 중</span></div>
+    <div id="entries" class="entries"><div class="hint">아직 입력된 어절이 없습니다.</div></div>
+  </div>
+  <div class="paper" id="compose">
+    <p class="section-title">내 차례에 어절 하나 입력하기</p>
+    <div class="input-row">
+      <input id="word" maxlength="40" placeholder="한 어절만 입력해 주세요" autocomplete="off">
+      <button id="sendBtn">입력하기</button>
+    </div>
+    <p class="hint">띄어쓰기 없이 한 어절만 입력해 주세요. 이미 나온 어근과 같은 어절, 문장을 끝내는 표현은 사용할 수 없습니다. 문장 종결 표현을 입력하면 게임이 종료됩니다.</p>
+    <div id="gameStatus" class="status"></div>
+  </div>
+  <div class="bar">
+    <button id="copyBtn" class="secondary">완성된 글 복사</button>
+    <button id="leaveBtn" class="secondary">나가기</button>
+  </div>
+</section>
+<div class="foot">함께 만든 문장은 참여자 모두에게 실시간으로 표시됩니다.</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, onValue, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "teacher-word.firebaseapp.com",
+  databaseURL: "https://teacher-word-default-rtdb.firebaseio.com",
+  projectId: "teacher-word",
+  storageBucket: "teacher-word.firebasestorage.app",
+  messagingSenderId: "306282990006",
+  appId: "1:306282990006:web:1b02b6bf069d2661609917"
+};
+
+const $ = id => document.getElementById(id);
+const joinBox=$("join"), gameBox=$("game");
+let db, auth, roomRef, unsubscribe=null, myUid=null, myName="", roomCode="", roomData=null;
+const MAX=28;
+const terminalEndings=["습니다","습니까","습니까요","ㅂ니다","입니다","합니다","됩니다","했습니다","하였습니다","해요","예요","이에요","네요","군요","구나","구먼","죠","지요","나요","까요","래요","겠어요","겠다","한다","된다","있다","없다","이었다","였다","랍니다","더군요"];
+const connectiveEndings=["고","며","지만","는데","은데","ㄴ데","어서","아서","여서","으면서","면서","다가","든지","거나","든가","도록","려고","기에","길래","므로","라서","이라서","고서","자마자","듯이"];
+function normWord(s){return s.normalize("NFC").trim().replace(/[.,!?…·]/g,"");}
+function stemKey(word){
+  let w=normWord(word);
+  // Common Korean particles and endings: heuristic only, not a full morphological analyzer.
+  const suffixes=["으셨으며","으시던데","으시고","으시며","셨으며","시던데","하시고","하셨고","하였고","이었다","이었다가","으로","에서","에게","께서","께","부터","까지","처럼","보다","마다","조차","라도","이나","나","은","는","이","가","을","를","과","와","도","만","의","랑","하고","께서는","에서는","에게는"];
+  for(const s of suffixes.sort((a,b)=>b.length-a.length)){if(w.length>s.length+1&&w.endsWith(s)){w=w.slice(0,-s.length);break;}}
+  const endings=["아름다우시고","아름다우시던데","아름다웠고","아름답고","아름다워서","아름답습니다","아름다웠습니다"];
+  for(const e of endings){if(normWord(word).startsWith(e.slice(0,4))) return "아름답다";}
+  return w;
+}
+function isTerminal(w){
+ const s=normWord(w);
+ if(connectiveEndings.some(e=>s.endsWith(e))) return false;
+ return terminalEndings.some(e=>s.endsWith(e)) && s.length>=2;
+}
+function render(data){
+ roomData=data||{entries:[],ended:false};
+ const entries=Array.isArray(roomData.entries)?roomData.entries:[];
+ $("countLabel").textContent=`${entries.length} / ${MAX}명`;
+ $("letter").textContent=entries.length?entries.map(e=>e.word).join(" "):"아직 첫 어절을 기다리고 있어요.";
+ $("entries").innerHTML="";
+ if(!entries.length){$("entries").innerHTML='<div class="hint">아직 입력된 어절이 없습니다.</div>';}
+ entries.forEach((e,i)=>{
+   const row=document.createElement("div");row.className="entry";
+   const n=document.createElement("div");n.className="num";n.textContent=String(i+1).padStart(2,"0");
+   const main=document.createElement("div");main.className="entry-main";
+   const nm=document.createElement("div");nm.className="entry-name";nm.textContent=e.name||"참여자";
+   const wd=document.createElement("div");wd.className="entry-word";wd.textContent=e.word;
+   main.append(nm,wd);row.append(n,main);$("entries").append(row);
+ });
+ const ended=!!roomData.ended || entries.length>=MAX;
+ $("endNotice").classList.toggle("hidden",!ended);
+ if(ended){$("endNotice").textContent=roomData.ended?"문장이 완성되었습니다. 함께 만든 글을 복사해 보관해 주세요.":"28명의 참여가 모두 완료되었습니다.";}
+ $("compose").classList.toggle("hidden",ended);
+ if(entries.some(e=>e.uid===myUid)){$("compose").classList.add("hidden");$("gameStatus").textContent="이미 한 번 참여했어요.";}
+ else if(!ended){$("compose").classList.remove("hidden");}
+}
+async function start(){
+ $("joinStatus").textContent="Firebase에 연결하고 있어요...";
+ try{
+  if(firebaseConfig.apiKey==="PASTE_YOUR_API_KEY") throw new Error("먼저 index.html의 firebaseConfig에 Firebase API 키를 입력해야 합니다.");
+  const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);
+  const cred=await signInAnonymously(auth);myUid=cred.user.uid;
+  roomCode=$("room").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,"");
+  myName=$("name").value.trim();
+  if(!roomCode||!myName) throw new Error("모임 코드와 이름 또는 번호를 모두 입력해 주세요.");
+  roomRef=ref(db,"rooms/"+roomCode);
+  const init=await runTransaction(roomRef,current=>current||{entries:[],ended:false,createdAt:Date.now()});
+  if(!init.committed) throw new Error("모임을 준비하지 못했습니다. 다시 시도해 주세요.");
+  joinBox.classList.add("hidden");gameBox.classList.remove("hidden");$("roomLabel").textContent="모임 "+roomCode;
+  unsubscribe=onValue(roomRef,snap=>{render(snap.val());$("liveState").textContent="실시간 연결됨";},err=>{$("liveState").textContent="연결 오류";$("gameStatus").textContent=err.message;});
+ }catch(e){$("joinStatus").textContent=e.message;$("joinStatus").className="status error";}
+}
+$("joinBtn").addEventListener("click",start);
+$("sendBtn").addEventListener("click",async()=>{
+ const raw=$("word").value.trim(), word=normWord(raw);
+ if(!word){$("gameStatus").textContent="어절을 입력해 주세요.";return;}
+ if(/\s/.test(word)){ $("gameStatus").textContent="띄어쓰기 없이 한 어절만 입력해 주세요.";return;}
+ const willEnd=isTerminal(word);
+ $("sendBtn").disabled=true;$("gameStatus").textContent="입력 내용을 확인하고 있어요...";
+ try{
+  const result=await runTransaction(roomRef,current=>{
+   if(!current) return current;
+   const entries=Array.isArray(current.entries)?current.entries:[];
+   if(current.ended||entries.length>=MAX||entries.some(e=>e.uid===myUid)) return;
+   const key=stemKey(word);
+   if(entries.some(e=>stemKey(e.word)===key)) return;
+   const next=[...entries,{uid:myUid,name:myName,word,at:Date.now()}];
+   const ends=willEnd;
+   return {...current,entries:next,ended:ends||next.length>=MAX};
+  });
+  if(!result.committed){$("gameStatus").textContent="입력할 수 없어요. 이미 참여했거나, 같은 어근이 있거나, 게임이 끝났을 수 있어요.";}
+  else{$("word").value="";$("gameStatus").textContent="입력했어요. 다른 참여자의 입력을 기다려 주세요.";}
+ }catch(e){$("gameStatus").textContent="저장 실패: "+e.message;}
+ $("sendBtn").disabled=false;
+});
+$("copyBtn").addEventListener("click",async()=>{const txt=(roomData?.entries||[]).map(e=>e.word).join(" ");try{await navigator.clipboard.writeText(txt);$("gameStatus").textContent="완성된 글을 복사했어요.";}catch{$("gameStatus").textContent=txt;}});
+$("leaveBtn").addEventListener("click",()=>{if(unsubscribe)unsubscribe();gameBox.classList.add("hidden");joinBox.classList.remove("hidden");$("joinStatus").textContent="다른 모임에 참여할 수 있어요.";});
+</script>
+</body>
+</html>
