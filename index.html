@@ -35,7 +35,7 @@ button{border:0;border-radius:11px;padding:13px 16px;font-size:15px;font-weight:
 
 <section id="game" class="hidden">
   <div class="paper">
-    <div class="bar"><span class="pill" id="roomLabel"></span><span class="pill" id="countLabel">0 / 28명</span></div>
+    <div class="bar"><span class="pill" id="roomLabel"></span><span class="pill" id="countLabel">0 / 30명</span></div>
     <p class="section-title">지금까지 이어진 글</p>
     <div id="letter" class="letter">아직 첫 어절을 기다리고 있어요.</div>
     <div id="endNotice" class="end hidden" style="margin-top:16px"></div>
@@ -79,7 +79,7 @@ const firebaseConfig = {
 const $ = id => document.getElementById(id);
 const joinBox=$("join"), gameBox=$("game");
 let db, auth, roomRef, unsubscribe=null, myUid=null, myName="", roomCode="", roomData=null;
-const MAX=28;
+const MAX=30;
 
 const terminalEndings = [
   "습니다", "습니까", "습니까요",
